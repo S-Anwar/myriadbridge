@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details Editor</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { background: var(--bg-secondary); padding: 2rem 0; }
+        .editor-container { max-width: 1040px; margin: 0 auto; background: var(--surface); padding: 2.5rem; border-radius: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08); border: 1px solid var(--border-color); }
+        .editor-container h1 { margin-bottom: 0.5rem; font-size: 2.5rem; color: var(--text-primary); }
+        .editor-container p { color: var(--text-secondary); }
+        .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+        .field-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .field-group label { font-weight: 500; color: var(--text-primary); }
+        .field-group input,
+        .field-group textarea { border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-primary); padding: 1rem; color: var(--text-primary); font-size: 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .field-group textarea { min-height: 120px; resize: vertical; }
+        .field-group input:focus,
+        .field-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.12); }
+        .actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+        .code-preview { margin-top: 1.75rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; white-space: pre-wrap; background: #0f172a; color: #f8fafc; padding: 1.5rem; border-radius: 18px; overflow-x: auto; min-height: 260px; }
+        .status { color: var(--text-secondary); margin-top: 0.75rem; }
+        .social-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .social-title { font-weight: 600; color: var(--text-primary); margin-bottom: 0.75rem; }
+        .button, button { border-radius: 999px; padding: 0.95rem 1.5rem; font-weight: 600; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .button:hover, button:hover { transform: translateY(-1px); }
+        .button-secondary { background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); }
+        @media (max-width: 860px) { .field-grid, .social-group { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="editor-container">
+        <h1>Company Details Editor</h1>
+        <p>Shared site data is loaded from <code>site-data.json</code> if available. Edit the fields here, then copy or download the updated JSON.</p>
+        <p id="statusMessage" style="margin-top: 0.5rem; color: #444;"></p>
+        <form id="companyForm">
+            <div class="field-grid">
+                <div class="field-group">
+                    <label for="siteName">Site Name</label>
+                    <input id="siteName" name="siteName" type="text" required>
+                </div>
+                <div class="field-group">
+                    <label for="companyTitle">Default Page Title</label>
+                    <input id="companyTitle" name="companyTitle" type="text">
+                </div>
+                <div class="field-group">
+                    <label for="companyDescription">Company Description</label>
+                    <textarea id="companyDescription" name="companyDescription"></textarea>
+                </div>
+                <div class="field-group">
+                    <label for="companyEmail">Contact Email</label>
+                    <input id="companyEmail" name="companyEmail" type="email" required>
+                </div>
+                <div class="field-group">
+                    <label for="companyPhone">Phone Number</label>
+                    <input id="companyPhone" name="companyPhone" type="text">
+                </div>
+                <div class="field-group">
+                    <label for="companyAddress">Address</label>
+                    <textarea id="companyAddress" name="companyAddress"></textarea>
+                </div>
+                <div class="field-group">
+                    <label for="copyrightYear">Copyright Year</label>
+                    <input id="copyrightYear" name="copyrightYear" type="text">
+                </div>
+                <div class="field-group">
+                    <label for="formspreeEndpoint">Formspree Endpoint</label>
+                    <input id="formspreeEndpoint" name="formspreeEndpoint" type="text" required placeholder="https://formspree.io/f/xqenekyp">
+                </div>
+                <div class="field-group">
+                    <label for="formSubject">Form Email Subject</label>
+                    <input id="formSubject" name="formSubject" type="text">
+                </div>
+                <div class="field-group" style="grid-column: span 2;">
+                    <p class="social-title">Social Profiles</p>
+                    <div class="social-group">
+                        <div class="field-group">
+                            <label for="socialLinkedIn">LinkedIn URL</label>
+                            <input id="socialLinkedIn" name="socialLinkedIn" type="url" placeholder="https://linkedin.com/company/example">
+                        </div>
+                        <div class="field-group">
+                            <label for="socialTwitter">Twitter URL</label>
+                            <input id="socialTwitter" name="socialTwitter" type="url" placeholder="https://twitter.com/example">
+                        </div>
+                        <div class="field-group">
+                            <label for="socialFacebook">Facebook URL</label>
+                            <input id="socialFacebook" name="socialFacebook" type="url" placeholder="https://facebook.com/example">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="button" class="cta-button" onclick="updatePreview()">Refresh JSON</button>
+                <button type="button" class="button-secondary" onclick="copyJson()">Copy JSON</button>
+                <a id="downloadLink" class="cta-button" href="#" download="site-data.json">Download JSON</a>
+            </div>
+        </form>
+        <div class="code-preview" id="jsonPreview"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('companyForm');
+        const preview = document.getElementById('jsonPreview');
+        const downloadLink = document.getElementById('downloadLink');
+        const statusMessage = document.getElementById('statusMessage');
+
+        async function loadInitialData() {
+            try {
+                const response = await fetch('site-data.json');
+                if (!response.ok) throw new Error('Could not load site-data.json');
+                const data = await response.json();
+                populateForm(data);
+                statusMessage.textContent = 'Loaded existing site-data.json values.';
+                updatePreview();
+            } catch (error) {
+                console.warn(error);
+                statusMessage.textContent = 'site-data.json not found or unavailable. Enter values manually and save the JSON.';
+                updatePreview();
+            }
+        }
+
+        function populateForm(data) {
+            document.getElementById('siteName').value = data.siteName || '';
+            document.getElementById('companyTitle').value = data.companyTitle || '';
+            document.getElementById('companyDescription').value = data.companyDescription || '';
+            document.getElementById('companyEmail').value = data.companyEmail || '';
+            document.getElementById('companyPhone').value = data.companyPhone || '';
+            document.getElementById('companyAddress').value = data.companyAddress || '';
+            document.getElementById('copyrightYear').value = data.copyrightYear || '';
+            document.getElementById('formspreeEndpoint').value = data.formspreeEndpoint || '';
+            document.getElementById('formSubject').value = data.formSubject || '';
+            document.getElementById('socialLinkedIn').value = findSocialUrl(data.socialLinks, 'LinkedIn');
+            document.getElementById('socialTwitter').value = findSocialUrl(data.socialLinks, 'Twitter');
+            document.getElementById('socialFacebook').value = findSocialUrl(data.socialLinks, 'Facebook');
+        }
+
+        function updatePreview() {
+            const data = {
+                siteName: document.getElementById('siteName').value.trim(),
+                companyTitle: document.getElementById('companyTitle').value.trim(),
+                companyDescription: document.getElementById('companyDescription').value.trim(),
+                companyEmail: document.getElementById('companyEmail').value.trim(),
+                companyPhone: document.getElementById('companyPhone').value.trim(),
+                companyAddress: document.getElementById('companyAddress').value.trim(),
+                copyrightYear: document.getElementById('copyrightYear').value.trim(),
+                formspreeEndpoint: document.getElementById('formspreeEndpoint').value.trim(),
+                formSubject: document.getElementById('formSubject').value.trim(),
+                socialLinks: buildSocialLinks()
+            };
+
+            const json = JSON.stringify(data, null, 2);
+            preview.textContent = json;
+            const blob = new Blob([json], {type: 'application/json'});
+            downloadLink.href = URL.createObjectURL(blob);
+            if (!statusMessage.textContent) {
+                statusMessage.textContent = 'Values are ready. Download or copy the JSON to update site-data.json.';
+            }
+        }
+
+        function findSocialUrl(links = [], name) {
+            const item = (links || []).find(link => link.name.toLowerCase() === name.toLowerCase());
+            return item ? item.url : '';
+        }
+
+        function buildSocialLinks() {
+            const profiles = [
+                { name: 'LinkedIn', value: document.getElementById('socialLinkedIn').value.trim() },
+                { name: 'Twitter', value: document.getElementById('socialTwitter').value.trim() },
+                { name: 'Facebook', value: document.getElementById('socialFacebook').value.trim() }
+            ];
+            return profiles.filter(profile => profile.value).map(profile => ({ name: profile.name, url: profile.value }));
+        }
+
+        async function copyJson() {
+            try {
+                await navigator.clipboard.writeText(preview.textContent);
+                alert('JSON copied to clipboard. Paste into site-data.json.');
+            } catch (error) {
+                console.warn(error);
+                alert('Copy failed. Please copy the JSON manually.');
+            }
+        }
+
+        document.querySelectorAll('#companyForm input, #companyForm textarea').forEach(el => {
+            el.addEventListener('input', updatePreview);
+        });
+
+        loadInitialData();
+    </script>
+</body>
+</html>
