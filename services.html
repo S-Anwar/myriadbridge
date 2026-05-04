@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore MyriadBridge's comprehensive services including consulting, development, design, and support. We bridge the gap between ideas and reality with expert solutions.">
     <title>Services - MyriadBridge</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="Logo.jpg" type="image/jpeg">
@@ -18,6 +19,9 @@
                     <img src="Logo.jpg" alt="MyriadBridge Logo">
                     <span class="site-logo-text">MyriadBridge</span>
                 </div>
+                <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-icons">menu</span>
+                </button>
                 <ul class="nav-menu">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -31,15 +35,15 @@
     <!-- Services Section -->
     <section class="services-section">
         <div class="container">
-            <h1>Our Services</h1>
-            <p class="section-intro">Comprehensive solutions tailored to your business needs</p>
+            <h1 id="servicesHeading">Our Services</h1>
+            <p id="servicesIntro" class="section-intro">Comprehensive solutions tailored to your business needs</p>
             
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">search</span></div>
-                    <h3>Strategic Consulting</h3>
-                    <p>Expert guidance to identify opportunities and develop actionable strategies for business growth and market expansion.</p>
-                    <ul class="service-features">
+                    <h3 id="service1Title">Strategic Consulting</h3>
+                    <p id="service1Description">Expert guidance to identify opportunities and develop actionable strategies for business growth and market expansion.</p>
+                    <ul class="service-features" id="service1Features">
                         <li>Market Analysis</li>
                         <li>Business Strategy</li>
                         <li>Competitive Analysis</li>
@@ -49,9 +53,9 @@
 
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">computer</span></div>
-                    <h3>Digital Transformation</h3>
-                    <p>Modernize your operations with cutting-edge technology solutions designed to improve efficiency and drive innovation.</p>
-                    <ul class="service-features">
+                    <h3 id="service2Title">Digital Transformation</h3>
+                    <p id="service2Description">Modernize your operations with cutting-edge technology solutions designed to improve efficiency and drive innovation.</p>
+                    <ul class="service-features" id="service2Features">
                         <li>Cloud Solutions</li>
                         <li>Process Automation</li>
                         <li>Digital Infrastructure</li>
@@ -61,9 +65,9 @@
 
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">analytics</span></div>
-                    <h3>Data Analytics</h3>
-                    <p>Unlock insights from your data to make informed decisions and drive measurable business results.</p>
-                    <ul class="service-features">
+                    <h3 id="service3Title">Data Analytics</h3>
+                    <p id="service3Description">Unlock insights from your data to make informed decisions and drive measurable business results.</p>
+                    <ul class="service-features" id="service3Features">
                         <li>Data Analysis</li>
                         <li>Business Intelligence</li>
                         <li>Predictive Modeling</li>
@@ -73,9 +77,9 @@
 
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">groups</span></div>
-                    <h3>Team Development</h3>
-                    <p>Build high-performing teams through training, coaching, and organizational development programs.</p>
-                    <ul class="service-features">
+                    <h3 id="service4Title">Team Development</h3>
+                    <p id="service4Description">Build high-performing teams through training, coaching, and organizational development programs.</p>
+                    <ul class="service-features" id="service4Features">
                         <li>Leadership Training</li>
                         <li>Skill Development</li>
                         <li>Team Building</li>
@@ -85,9 +89,9 @@
 
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">task_alt</span></div>
-                    <h3>Project Management</h3>
-                    <p>Expert project management ensuring on-time, on-budget delivery of your most critical initiatives.</p>
-                    <ul class="service-features">
+                    <h3 id="service5Title">Project Management</h3>
+                    <p id="service5Description">Expert project management ensuring on-time, on-budget delivery of your most critical initiatives.</p>
+                    <ul class="service-features" id="service5Features">
                         <li>Agile Methodology</li>
                         <li>Resource Planning</li>
                         <li>Risk Management</li>
@@ -97,9 +101,9 @@
 
                 <div class="service-card">
                     <div class="service-icon"><span class="material-icons">web</span></div>
-                    <h3>Web Development</h3>
-                    <p>Custom web solutions that engage users, drive conversions, and support your business objectives.</p>
-                    <ul class="service-features">
+                    <h3 id="service6Title">Web Development</h3>
+                    <p id="service6Description">Custom web solutions that engage users, drive conversions, and support your business objectives.</p>
+                    <ul class="service-features" id="service6Features">
                         <li>Web Design</li>
                         <li>Development</li>
                         <li>E-Commerce</li>
@@ -144,13 +148,18 @@
         <div class="container">
             <p id="footerCopyright">&copy; 2026 MyriadBridge. All rights reserved.</p>
             <div id="socialLinks" class="social-links">
-                <a href="#" class="social-link">LinkedIn</a>
-                <a href="#" class="social-link">Twitter</a>
-                <a href="#" class="social-link">Facebook</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">Twitter</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
             </div>
         </div>
     </footer>
 
+    <script src="site-data.js"></script>
     <script src="shared-data.js"></script>
     <script src="script.js"></script>
 </body>

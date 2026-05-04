@@ -5,9 +5,9 @@
 set -e
 
 # Configuration
-BUCKET_NAME="myriadbridge-website"
-REGION="us-east-1"
-PROFILE="default"  # Change to your AWS profile if needed
+BUCKET_NAME="${BUCKET_NAME:-myriadbridge-website}"
+REGION="${REGION:-us-east-1}"
+PROFILE="${AWS_PROFILE:-default}"  # Use AWS_PROFILE env var or default
 
 # Colors for output
 RED='\033[0;31m'

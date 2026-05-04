@@ -1,11 +1,21 @@
 async function loadSiteData() {
+    if (window.siteData && typeof window.siteData === 'object') {
+        applySiteData(window.siteData);
+        return;
+    }
+
     try {
         const response = await fetch('site-data.json');
         if (!response.ok) throw new Error('Could not load site metadata');
         const data = await response.json();
         applySiteData(data);
+        return;
     } catch (error) {
         console.warn('Site data load failed:', error);
+    }
+
+    if (window.siteData && typeof window.siteData === 'object') {
+        applySiteData(window.siteData);
     }
 }
 
@@ -54,8 +64,8 @@ function applySiteData(data) {
     }
 
     const contactForm = document.getElementById('contactForm');
-    if (contactForm && data.formSubmitEmail) {
-        contactForm.action = `https://formsubmit.co/${encodeURIComponent(data.formSubmitEmail)}`;
+    if (contactForm && data.formspreeEndpoint) {
+        contactForm.action = data.formspreeEndpoint;
         let subjectField = contactForm.querySelector('input[name="_subject"]');
         if (!subjectField) {
             subjectField = document.createElement('input');
@@ -74,4 +84,60 @@ function applySiteData(data) {
         }
         captchaField.value = 'false';
     }
+
+    const aboutHeading = document.getElementById('aboutHeading');
+    if (aboutHeading && data.aboutHeading) {
+        aboutHeading.textContent = data.aboutHeading;
+    }
+
+    const aboutStory = document.getElementById('aboutStory');
+    if (aboutStory && data.aboutStory) {
+        aboutStory.textContent = data.aboutStory;
+    }
+
+    const aboutMission = document.getElementById('aboutMission');
+    if (aboutMission && data.aboutMission) {
+        aboutMission.textContent = data.aboutMission;
+    }
+
+    const aboutValues = document.getElementById('aboutValues');
+    if (aboutValues && Array.isArray(data.aboutValues)) {
+        aboutValues.innerHTML = data.aboutValues.map(value => `<li>${value}</li>`).join('');
+    }
+
+    const aboutStats = Array.isArray(data.aboutStats) ? data.aboutStats : [];
+    aboutStats.forEach((stat, index) => {
+        const numberEl = document.getElementById(`stat${index + 1}Number`);
+        const labelEl = document.getElementById(`stat${index + 1}Label`);
+        if (numberEl) numberEl.textContent = stat.number || numberEl.textContent;
+        if (labelEl) labelEl.textContent = stat.label || labelEl.textContent;
+    });
+
+    const teamMembers = Array.isArray(data.teamMembers) ? data.teamMembers : [];
+    teamMembers.forEach((member, index) => {
+        const nameEl = document.getElementById(`team${index + 1}Name`);
+        const roleEl = document.getElementById(`team${index + 1}Role`);
+        const bioEl = document.getElementById(`team${index + 1}Bio`);
+        if (nameEl) nameEl.textContent = member.name || nameEl.textContent;
+        if (roleEl) roleEl.textContent = member.role || roleEl.textContent;
+        if (bioEl) bioEl.textContent = member.bio || bioEl.textContent;
+    });
+
+    const servicesHeading = document.getElementById('servicesHeading');
+    if (servicesHeading && data.servicesHeading) {
+        servicesHeading.textContent = data.servicesHeading;
+    }
+
+    const servicesIntro = document.getElementById('servicesIntro');
+    if (servicesIntro && data.servicesIntro) {
+        servicesIntro.textContent = data.servicesIntro;
+    }
+
+    const serviceCards = Array.isArray(data.serviceCards) ? data.serviceCards : [];
+    serviceCards.forEach((card, index) => {
+        const titleEl = document.getElementById(`service${index + 1}Title`);
+        const descEl = document.getElementById(`service${index + 1}Description`);
+        if (titleEl) titleEl.textContent = card.title || titleEl.textContent;
+        if (descEl) descEl.textContent = card.description || descEl.textContent;
+    });
 }

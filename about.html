@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about MyriadBridge - our mission, values, team, and commitment to connecting possibilities and building futures through innovative consulting and development services.">
     <title>About Us - MyriadBridge</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="Logo.jpg" type="image/jpeg">
@@ -18,6 +19,9 @@
                     <img src="Logo.jpg" alt="MyriadBridge Logo">
                     <span class="site-logo-text">MyriadBridge</span>
                 </div>
+                <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-icons">menu</span>
+                </button>
                 <ul class="nav-menu">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html" class="active">About</a></li>
@@ -31,18 +35,18 @@
     <!-- About Section -->
     <section class="about-section">
         <div class="container">
-            <h1>About MyriadBridge</h1>
+            <h1 id="aboutHeading">About MyriadBridge</h1>
             
             <div class="about-content">
                 <div class="about-text">
                     <h2>Our Story</h2>
-                    <p>MyriadBridge was founded with a simple yet powerful vision: to create bridges between ideas, people, and possibilities. We believe that innovation happens at the intersection of diverse perspectives and collaborative thinking.</p>
+                    <p id="aboutStory">MyriadBridge was founded with a simple yet powerful vision: to create bridges between ideas, people, and possibilities. We believe that innovation happens at the intersection of diverse perspectives and collaborative thinking.</p>
                     
                     <h2>Our Mission</h2>
-                    <p>To connect businesses and individuals with transformative solutions that drive growth, foster innovation, and create lasting positive impact in our communities and industries.</p>
+                    <p id="aboutMission">To connect businesses and individuals with transformative solutions that drive growth, foster innovation, and create lasting positive impact in our communities and industries.</p>
                     
                     <h2>Our Values</h2>
-                    <ul class="values-list">
+                    <ul id="aboutValues" class="values-list">
                         <li><strong>Integrity:</strong> We operate with honesty and transparency in all our dealings</li>
                         <li><strong>Innovation:</strong> We embrace creativity and continuous improvement</li>
                         <li><strong>Collaboration:</strong> We believe in the power of working together</li>
@@ -53,20 +57,20 @@
 
                 <div class="about-stats">
                     <div class="stat-box">
-                        <h3>500+</h3>
-                        <p>Projects Completed</p>
+                        <h3 id="stat1Number">500+</h3>
+                        <p id="stat1Label">Projects Completed</p>
                     </div>
                     <div class="stat-box">
-                        <h3>150+</h3>
-                        <p>Happy Clients</p>
+                        <h3 id="stat2Number">150+</h3>
+                        <p id="stat2Label">Happy Clients</p>
                     </div>
                     <div class="stat-box">
-                        <h3>50+</h3>
-                        <p>Team Members</p>
+                        <h3 id="stat3Number">50+</h3>
+                        <p id="stat3Label">Team Members</p>
                     </div>
                     <div class="stat-box">
-                        <h3>12+</h3>
-                        <p>Years Experience</p>
+                        <h3 id="stat4Number">12+</h3>
+                        <p id="stat4Label">Years Experience</p>
                     </div>
                 </div>
             </div>
@@ -81,21 +85,21 @@
             <div class="team-grid">
                 <div class="team-member">
                     <div class="member-avatar"><span class="material-icons">person</span></div>
-                    <h3>David Chen</h3>
-                    <p class="role">CEO & Founder</p>
-                    <p class="bio">Visionary leader with 15+ years in strategic innovation</p>
+                    <h3 id="team1Name">David Chen</h3>
+                    <p id="team1Role" class="role">CEO & Founder</p>
+                    <p id="team1Bio" class="bio">Visionary leader with 15+ years in strategic innovation</p>
                 </div>
                 <div class="team-member">
                     <div class="member-avatar"><span class="material-icons">person</span></div>
-                    <h3>Sarah Johnson</h3>
-                    <p class="role">Chief Technology Officer</p>
-                    <p class="bio">Tech innovator passionate about cutting-edge solutions</p>
+                    <h3 id="team2Name">Sarah Johnson</h3>
+                    <p id="team2Role" class="role">Chief Technology Officer</p>
+                    <p id="team2Bio" class="bio">Tech innovator passionate about cutting-edge solutions</p>
                 </div>
                 <div class="team-member">
                     <div class="member-avatar"><span class="material-icons">person</span></div>
-                    <h3>Michael Rodriguez</h3>
-                    <p class="role">Head of Client Services</p>
-                    <p class="bio">Customer-focused professional ensuring excellence</p>
+                    <h3 id="team3Name">Michael Rodriguez</h3>
+                    <p id="team3Role" class="role">Head of Client Services</p>
+                    <p id="team3Bio" class="bio">Customer-focused professional ensuring excellence</p>
                 </div>
             </div>
         </div>
@@ -106,13 +110,18 @@
         <div class="container">
             <p id="footerCopyright">&copy; 2026 MyriadBridge. All rights reserved.</p>
             <div id="socialLinks" class="social-links">
-                <a href="#" class="social-link">LinkedIn</a>
-                <a href="#" class="social-link">Twitter</a>
-                <a href="#" class="social-link">Facebook</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">Twitter</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-link">Facebook</a>
+            </div>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
             </div>
         </div>
     </footer>
 
+    <script src="site-data.js"></script>
     <script src="shared-data.js"></script>
     <script src="script.js"></script>
 </body>

@@ -55,11 +55,8 @@ function handleContactFormSubmit(form) {
         timestamp: new Date().toLocaleString()
     };
     
-    // Log message data (in a real application, this would be sent to a server)
+    // Log message data
     console.log('Contact Form Submission:', messageData);
-    
-    // Save to localStorage (for demonstration)
-    saveContactMessage(messageData);
     
     // Show success message
     showNotification('Message sent successfully! We\'ll be in touch soon.', 'success');
@@ -95,16 +92,6 @@ function isValidEmail(email) {
     return emailRegex.test(email);
 }
 
-function saveContactMessage(messageData) {
-    try {
-        let messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
-        messages.push(messageData);
-        localStorage.setItem('contactMessages', JSON.stringify(messages));
-    } catch (error) {
-        console.warn('Unable to save to localStorage:', error);
-    }
-}
-
 // ================================
 // Navigation
 // ================================
@@ -112,6 +99,8 @@ function saveContactMessage(messageData) {
 function initializeNavigation() {
     const navLinks = document.querySelectorAll('.nav-menu a');
     const currentPath = window.location.pathname;
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
     
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
@@ -125,6 +114,38 @@ function initializeNavigation() {
             link.classList.remove('active');
         }
     });
+
+    // Hamburger menu toggle
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close menu when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                navMenu.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
 }
 
 // ================================

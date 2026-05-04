@@ -10,8 +10,17 @@ MyriadBridge Website/
 ├── about.html           # About page - Company story, mission, values, and team
 ├── services.html        # Services page - Detailed service offerings
 ├── contact.html         # Contact page - Contact form and information
+├── company-details.html # Admin editor for shared site data
+├── privacy.html         # Privacy policy page
+├── terms.html           # Terms of service page
+├── 404.html             # Custom 404 error page
+├── robots.txt           # Search engine rules
+├── sitemap.xml          # Site map for search engines
 ├── styles.css           # Main stylesheet - Responsive design
 ├── script.js            # JavaScript - Form handling and interactivity
+├── shared-data.js       # Loads shared content from site-data.json
+├── site-data.json       # Shared company metadata and form config
+├── deploy-to-s3.sh      # AWS S3 deployment script
 └── Logo.jpg             # Company logo
 ```
 
@@ -42,7 +51,7 @@ MyriadBridge Website/
 - Contact form validation
 - Notification system for form submissions
 - Scroll animations for cards and sections
-- Contact messages saved to browser localStorage
+- Formspree integration for contact form submissions
 
 ## 🚀 Getting Started
 
@@ -66,10 +75,11 @@ Simply open `index.html` in a web browser to view the website.
 ### 3. Customization
 
 #### Update Company Info
-- **Contact Email:** Edit `contact.html` - Update `info@myriadbridge.com`
-- **Phone Number:** Edit `contact.html` - Update `+1 (234) 567-8900`
-- **Address:** Edit `contact.html` - Update address details
-- **Social Links:** Update all social links in footer and contact page
+- **Contact Email:** Update `companyEmail` in `site-data.json`
+- **Phone Number:** Update `companyPhone` in `site-data.json`
+- **Address:** Update `companyAddress` in `site-data.json`
+- **Social Links:** Update `socialLinks` in `site-data.json`
+- **Formspree Endpoint:** Update `formspreeEndpoint` in `site-data.json`
 
 #### Customize Colors
 Edit the CSS variables at the top of `styles.css`:
@@ -97,13 +107,10 @@ The contact form includes:
 - ✅ Form validation
 - ✅ Email format validation
 - ✅ Success/error notifications
-- ✅ Local storage of messages
+- ✅ Formspree integration for real contact submissions
 
-**Note:** In production, you'll want to:
-1. Set up a backend server to handle form submissions
-2. Send validation emails to users
-3. Store messages in a database
-4. Implement anti-spam measures
+**Note:** The form uses the Formspree endpoint configured in `site-data.json`.
+In production you can also extend this with a custom backend API or additional spam protection.
 
 ### Example Backend Integration (JavaScript)
 ```javascript

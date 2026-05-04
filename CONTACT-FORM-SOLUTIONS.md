@@ -2,15 +2,12 @@
 
 Since S3 is static-only, contact form submissions need a backend. Here are your options:
 
-## Current Issue
+## Current Setup
 
-Your website currently saves form data to **browser localStorage only**:
-- ❌ Lost when browser cache is cleared
-- ❌ Not visible on other devices
-- ❌ No permanent server-side record
-- ❌ Can't send email confirmations
+This website is configured to submit contact forms through **Formspree** using the endpoint defined in `site-data.json`.
+This enables email delivery without a custom backend.
 
-**Solution:** Use a backend to store submissions and send emails.
+If you want more control, you can still extend the site with a custom backend or other form services.
 
 ---
 

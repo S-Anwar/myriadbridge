@@ -274,8 +274,7 @@ Your MyriadBridge website is fully S3-compatible:
 
 ✅ All relative file paths  
 ✅ No server-side code  
-✅ No backend dependencies  
-✅ localStorage works in S3  
+✅ Formspree contact form works in S3  
 ✅ No CORS issues  
 ✅ Modern browser APIs  
 ✅ SEO-friendly (static HTML)  
