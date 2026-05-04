@@ -1,0 +1,14 @@
+{
+  "name": "myriadbridge-website",
+  "version": "1.0.1",
+  "description": "Professional static website for MyriadBridge company",
+  "scripts": {
+    "release": "standard-version"
+  },
+  "standard-version": {
+    "infile": "CHANGELOG"
+  },
+  "devDependencies": {
+    "standard-version": "^9.5.0"
+  }
+}
