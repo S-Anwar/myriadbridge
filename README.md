@@ -53,7 +53,39 @@ MyriadBridge Website/
 - Scroll animations for cards and sections
 - Formspree integration for contact form submissions
 
-## 🚀 Getting Started
+## � Versioning and Changelog
+
+This project uses [semantic versioning](https://semver.org/) and [conventional commits](https://conventionalcommits.org/) for versioning and changelog generation.
+
+### Releasing a New Version
+When ready to release a new version to the main branch:
+
+1. Ensure all changes are committed and follow conventional commit format (e.g., `feat: add new feature`, `fix: resolve bug`).
+2. Run the release command:
+   ```bash
+   npm run release
+   ```
+3. Push the changes and tags:
+   ```bash
+   git push --follow-tags origin main
+   ```
+
+This will:
+- Bump the version in `package.json` based on commit types
+- Generate/update the `CHANGELOG` file
+- Create a git tag for the release
+- Commit the changes
+
+### Commit Types
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation changes
+- `style`: Code style changes (formatting, etc.)
+- `refactor`: Code refactoring
+- `test`: Adding or updating tests
+- `chore`: Maintenance tasks
+
+## �🚀 Getting Started
 
 ### 1. Basic Usage
 Simply open `index.html` in a web browser to view the website.
