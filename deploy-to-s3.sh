@@ -40,12 +40,16 @@ aws s3 sync . "s3://$BUCKET_NAME" \
     --exclude "*.sh" \
     --exclude "deploy-to-s3.sh" \
     --exclude "s3-bucket-policy.json" \
+    --exclude "*.md" \
+    --exclude "package.json" \
+    --exclude "package-lock.json" \
+    --exclude "CHANGELOG" \
     --cache-control "max-age=3600" \
     --delete
 
 echo -e "${GREEN}✓ Files uploaded${NC}\n"
 
-# Set HTML files cache control
+# HTML files: short cache so updates appear quickly
 echo -e "${YELLOW}⚙️  Setting cache headers for HTML files...${NC}"
 aws s3 cp "s3://$BUCKET_NAME" "s3://$BUCKET_NAME" \
     --profile $PROFILE \
@@ -55,7 +59,31 @@ aws s3 cp "s3://$BUCKET_NAME" "s3://$BUCKET_NAME" \
     --cache-control "max-age=300, must-revalidate" \
     --metadata-directive COPY
 
-echo -e "${GREEN}✓ Cache headers set${NC}\n"
+echo -e "${GREEN}✓ HTML cache headers set${NC}\n"
+
+# JS/CSS files: medium cache; bump filenames to bust cache on changes
+echo -e "${YELLOW}⚙️  Setting cache headers for JS/CSS files...${NC}"
+aws s3 cp "s3://$BUCKET_NAME" "s3://$BUCKET_NAME" \
+    --profile $PROFILE \
+    --recursive \
+    --exclude "*" \
+    --include "*.js" \
+    --include "*.css" \
+    --cache-control "max-age=3600, must-revalidate" \
+    --content-type "application/javascript" \
+    --metadata-directive COPY 2>/dev/null || true
+
+# Re-apply correct content-type for CSS separately
+aws s3 cp "s3://$BUCKET_NAME" "s3://$BUCKET_NAME" \
+    --profile $PROFILE \
+    --recursive \
+    --exclude "*" \
+    --include "*.css" \
+    --cache-control "max-age=3600, must-revalidate" \
+    --content-type "text/css" \
+    --metadata-directive COPY 2>/dev/null || true
+
+echo -e "${GREEN}✓ JS/CSS cache headers set${NC}\n"
 
 # Get bucket URL
 BUCKET_URL=$(aws s3 website s3://$BUCKET_NAME --profile $PROFILE 2>/dev/null | grep -o 'http[^[:space:]]*' || echo "")
