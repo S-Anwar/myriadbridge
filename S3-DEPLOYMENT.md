@@ -1,5 +1,220 @@
 # AWS S3 Deployment for MyriadBridge Website
 
+This guide explains how to host the MyriadBridge website on Amazon S3 with CloudFront.
+
+> **Primary deployment method:** Push/merge to the `main` branch — GitHub Actions handles the rest automatically. See [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+## Why S3 for Static Websites?
+
+✅ **Cost-effective** — see [COST-ANALYSIS.md](COST-ANALYSIS.md) for estimates  
+✅ **Scalable** — automatic scaling for traffic spikes  
+✅ **Reliable** — 99.99% uptime SLA  
+✅ **Fast** — global CDN with CloudFront  
+✅ **Secure** — HTTPS/SSL support with CloudFront  
+✅ **Low maintenance** — no servers to manage  
+
+## Prerequisites
+
+1. **AWS Account** — [Create one here](https://aws.amazon.com)
+2. **AWS CLI** — [Install AWS CLI v2](https://aws.amazon.com/cli/)
+3. **AWS Credentials** — Configure with `aws configure`
+
+---
+
+## Automated Deployment (Recommended)
+
+Deployment triggers automatically on every merge to `main` via GitHub Actions.
+
+**Setup steps:**
+1. Add the following secrets to your GitHub repo under **Settings → Secrets → Actions**:
+
+   | Secret | Value |
+   |---|---|
+   | `AWS_ACCESS_KEY_ID` | IAM user access key |
+   | `AWS_SECRET_ACCESS_KEY` | IAM user secret key |
+   | `AWS_REGION` | e.g. `us-east-1` |
+   | `S3_BUCKET_NAME` | Your S3 bucket name |
+
+2. Merge a PR into `main` — the workflow runs automatically.
+
+The workflow syncs all web assets, sets correct cache headers, and applies proper MIME types for JS and CSS.
+
+---
+
+## Manual Deployment
+
+### Step 1: Create S3 Bucket
+
+```bash
+aws s3 mb s3://your-bucket-name --region us-east-1
+```
+
+### Step 2: Enable Static Website Hosting
+
+**Via AWS CLI:**
+```bash
+aws s3 website s3://your-bucket-name \
+  --index-document index.html \
+  --error-document 404.html
+```
+
+**Via AWS Console:**
+- S3 → Your Bucket → Properties → Static website hosting → Edit
+- Enable static website hosting
+- Index document: `index.html`
+- Error document: `404.html`
+
+### Step 3: Disable Block Public Access
+
+- S3 → Your Bucket → Permissions → Block public access → Edit → uncheck all
+
+### Step 4: Apply Bucket Policy (allow public read)
+
+In the AWS Console, go to S3 → Your Bucket → Permissions → Bucket policy and paste:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::your-bucket-name/*"
+    }
+  ]
+}
+```
+
+### Step 5: Upload Files
+
+```bash
+aws s3 sync . s3://your-bucket-name \
+  --exclude ".git/*" \
+  --exclude ".github/*" \
+  --exclude ".gitignore" \
+  --exclude "*.sh" \
+  --exclude "*.md" \
+  --exclude "*.xlsx" \
+  --exclude "package.json" \
+  --exclude "package-lock.json" \
+  --exclude "CHANGELOG" \
+  --exclude "s3-bucket-policy.json" \
+  --cache-control "max-age=3600" \
+  --delete
+```
+
+### Step 6: Set Cache Headers
+
+```bash
+# HTML — short cache so updates appear quickly
+aws s3 cp s3://your-bucket-name s3://your-bucket-name \
+  --recursive \
+  --exclude "*" --include "*.html" \
+  --cache-control "max-age=300, must-revalidate" \
+  --metadata-directive COPY
+
+# JS — correct MIME type
+aws s3 cp s3://your-bucket-name s3://your-bucket-name \
+  --recursive \
+  --exclude "*" --include "*.js" \
+  --cache-control "max-age=3600, must-revalidate" \
+  --content-type "application/javascript" \
+  --metadata-directive COPY
+
+# CSS — correct MIME type
+aws s3 cp s3://your-bucket-name s3://your-bucket-name \
+  --recursive \
+  --exclude "*" --include "*.css" \
+  --cache-control "max-age=3600, must-revalidate" \
+  --content-type "text/css" \
+  --metadata-directive COPY
+```
+
+### Step 7: Access Your Website
+
+```
+http://your-bucket-name.s3-website-us-east-1.amazonaws.com
+```
+
+---
+
+## CloudFront (HTTPS + CDN)
+
+### Create Distribution
+
+```bash
+aws cloudfront create-distribution \
+  --origin-domain-name your-bucket-name.s3.amazonaws.com \
+  --default-root-object index.html
+```
+
+**Benefits:** HTTPS, global edge caching, custom domain support, CloudFront compression.
+
+> **Tip:** Use **Origin Access Control (OAC)** to block direct S3 access so all traffic goes through CloudFront (better security + fewer S3 GET charges).
+
+### Enable Compression
+
+CloudFront Console → Distribution → Behaviors → Edit → Compress objects automatically → Yes
+
+### Abuse / Rate Limiting
+
+Add **AWS WAF** to the CloudFront distribution with a rate-based rule (e.g. 1000 req / 5 min per IP). See [COST-ANALYSIS.md](COST-ANALYSIS.md) for pricing.
+
+---
+
+## Custom Domain + HTTPS
+
+```bash
+# Request SSL certificate (must be in us-east-1 for CloudFront)
+aws acm request-certificate \
+  --domain-name yourdomain.com \
+  --subject-alternative-names "*.yourdomain.com" \
+  --region us-east-1
+```
+
+Then attach the certificate to your CloudFront distribution and update your DNS CNAME to point to the CloudFront domain.
+
+---
+
+## Cost
+
+See [COST-ANALYSIS.md](COST-ANALYSIS.md) for a detailed breakdown. Summary: **~$0.10–$0.50/month** for S3 + CloudFront at typical traffic.
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| 403 Access Denied | Check bucket policy and Block Public Access settings |
+| Files not updating | Invalidate CloudFront cache; hard-refresh browser |
+| 404 on pages | Confirm all HTML files uploaded; check CloudFront error page config points to `404.html` |
+| JS/CSS MIME type errors | Re-run the cache header steps above to set correct content-type |
+| Slow first load | Enable CloudFront compression |
+
+---
+
+## Security Best Practices
+
+1. Use **OAC** on CloudFront — block direct S3 access
+2. Use **IAM roles** (not root credentials) for deployment
+3. Enable **S3 bucket versioning** for rollback capability
+4. Enable **S3 server access logging**
+5. Use **CloudFront + ACM** for HTTPS — never serve over plain HTTP
+6. Set a **CloudWatch billing alert** to catch unexpected cost spikes early
+
+---
+
+## Resources
+
+- [S3 Static Website Hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
+- [CloudFront Documentation](https://docs.aws.amazon.com/cloudfront/)
+- [AWS WAF](https://docs.aws.amazon.com/waf/)
+- [AWS Pricing Calculator](https://calculator.aws/)
+
+
 This guide explains how to host the MyriadBridge website on Amazon S3.
 
 ## Why S3 for Static Websites?

@@ -48,7 +48,6 @@ function handleContactFormSubmit(form) {
     const messageData = {
         name: formData.get('name'),
         email: formData.get('email'),
-        phone: formData.get('phone') || 'Not provided',
         subject: formData.get('subject'),
         service: formData.get('service') || 'Not specified',
         message: formData.get('message'),
@@ -101,6 +100,8 @@ function initializeNavigation() {
     const currentPath = window.location.pathname;
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
+    const navCollapse = document.querySelector('.navbar-collapse');
+    const usesBootstrapCollapse = !!(hamburger && navCollapse && hamburger.hasAttribute('data-bs-toggle'));
     
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
@@ -115,14 +116,23 @@ function initializeNavigation() {
         }
     });
 
-    // Hamburger menu toggle
-    if (hamburger && navMenu) {
+    // Let Bootstrap control mobile collapse when data attributes are present
+    if (usesBootstrapCollapse) {
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992 && window.bootstrap && navCollapse) {
+                    const collapseInstance = window.bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false });
+                    collapseInstance.hide();
+                }
+            });
+        });
+    } else if (hamburger && navMenu) {
+        // Fallback for non-Bootstrap nav markup
         hamburger.addEventListener('click', () => {
             const isOpen = navMenu.classList.toggle('open');
             hamburger.setAttribute('aria-expanded', isOpen);
         });
 
-        // Close menu when clicking a link
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 navMenu.classList.remove('open');
@@ -130,7 +140,6 @@ function initializeNavigation() {
             });
         });
 
-        // Close menu when clicking outside
         document.addEventListener('click', (e) => {
             if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
                 navMenu.classList.remove('open');
@@ -138,9 +147,15 @@ function initializeNavigation() {
             }
         });
 
-        // Close menu on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                navMenu.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 992) {
                 navMenu.classList.remove('open');
                 hamburger.setAttribute('aria-expanded', 'false');
             }
@@ -171,7 +186,7 @@ function initializeScrollAnimations() {
     
     // Observe all cards and sections
     const animatedElements = document.querySelectorAll(
-        '.feature-card, .service-card, .team-member, .stat-box'
+        '.feature-card, .service-card'
     );
     
     animatedElements.forEach(element => {
