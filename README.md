@@ -283,7 +283,6 @@ Simply open `index.html` in a web browser to view the website.
 
 #### Update Company Info
 - **Contact Email:** Update `companyEmail` in `site-data.json`
-- **Phone Number:** Update `companyPhone` in `site-data.json`
 - **Address:** Update `companyAddress` in `site-data.json`
 - **Social Links:** Update `socialLinks` in `site-data.json`
 - **Formspree Endpoint:** Update `formspreeEndpoint` in `site-data.json`
