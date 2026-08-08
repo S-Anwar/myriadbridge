@@ -2,9 +2,9 @@ window.siteData = {
   siteName: "MyriadBridge",
   companyTitle: "MyriadBridge - Connecting Possibilities",
   companyDescription: "Connecting possibilities, building futures",
-  companyEmail: "info@myriadbridge.com",
+  companyEmail: "team@myriadbridge.in",
   companyPhone: "+91 123-4567-890",
-  companyAddress: "26 TNH\nBangalore, Karnataka 562162",
+  companyAddress: "AKR Park-B, 7 Mile Hosur Road, Krishna Reddy Industrial Area, Bommanahalli, Bengaluru, Karnataka 560068, India",
   copyrightYear: "2026",
   socialLinks: [
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/myriad-bridge-a-cybersecurity-company-6963913b1/" },

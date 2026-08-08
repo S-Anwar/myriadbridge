@@ -87,8 +87,8 @@
                 </div>
 
                 <div class="footer-contact-block">
-                    <h3>Head Office: United States</h3>
-                    <p>1 Corporate Place South Suite # 110, Piscataway, NJ 08854. Call Us : +1 732 404 8350</p>
+                    <h3>Registered Office: India</h3>
+                    <p>AKR Park-B, 7 Mile Hosur Road, Krishna Reddy Industrial Area, Bommanahalli, Bengaluru, Karnataka 560068, India</p>
                     <p class="footer-email-label">Email us :</p>
                     <p><a href="mailto:team@myriadbridge.in">team@myriadbridge.in</a></p>
                     <p>
