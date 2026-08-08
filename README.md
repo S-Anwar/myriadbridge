@@ -99,7 +99,7 @@ No build step needed. Open `index.html` directly in any browser to view the site
 ### Update shared site content
 Edit **`site-data.js`** (or `site-data.json` as fallback):
 - `siteName` — company name rendered everywhere via `.site-logo-text`
-- `companyEmail`, `companyPhone`, `companyAddress`
+- `companyEmail`, `companyAddress`
 - `formspreeEndpoint` — Formspree URL for contact form
 
 ### Update navigation or footer

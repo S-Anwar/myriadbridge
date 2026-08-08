@@ -48,7 +48,6 @@ function handleContactFormSubmit(form) {
     const messageData = {
         name: formData.get('name'),
         email: formData.get('email'),
-        phone: formData.get('phone') || 'Not provided',
         subject: formData.get('subject'),
         service: formData.get('service') || 'Not specified',
         message: formData.get('message'),
@@ -187,7 +186,7 @@ function initializeScrollAnimations() {
     
     // Observe all cards and sections
     const animatedElements = document.querySelectorAll(
-        '.feature-card, .service-card, .team-member, .stat-box'
+        '.feature-card, .service-card'
     );
     
     animatedElements.forEach(element => {
