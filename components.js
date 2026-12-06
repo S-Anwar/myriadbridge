@@ -36,10 +36,11 @@
                     </div>
                     <ul class="navbar-nav ms-auto nav-menu">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="company.html">Company</a></li>
                         <li><a href="solutions.html">Solutions</a></li>
-                        <li><a href="expertise.html">Expertise</a></li>
                         <li><a href="services.html">Services</a></li>
+                        <li><a href="expertise.html">Expertise</a></li>
+                        <li><a href="company.html">Company</a></li>
+                        <li><a href="about.html">About Us</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -60,10 +61,12 @@
                 <div>
                     <h3>Solutions</h3>
                     <ul>
-                        <li><a href="solutions.html">Identity Governance and Administration (IGA)</a></li>
-                        <li><a href="solutions.html">Customer Identity Access Management (CIAM)</a></li>
-                        <li><a href="solutions.html">Privileged Access Management (PAM)</a></li>
-                        <li><a href="solutions.html">Access Management (AM)</a></li>
+                        <li><a href="solutions.html#iam">Identity and Access Management (IAM)</a></li>
+                        <li><a href="solutions.html#iga">Identity Governance and Administration (IGA)</a></li>
+                        <li><a href="solutions.html#ciam">Customer Identity and Access Management (CIAM)</a></li>
+                        <li><a href="solutions.html#am">Access Management (AM)</a></li>
+                        <li><a href="solutions.html#pam">Privileged Access Management (PAM)</a></li>
+                        <li><a href="solutions.html#sso">Single Sign-On (SSO)</a></li>
                     </ul>
                 </div>
 
@@ -72,7 +75,7 @@
                     <ul>
                         <li><a href="services.html">Advisory Consulting</a></li>
                         <li><a href="services.html">Implementation Services</a></li>
-                        <li><a href="services.html">Operation and Support Services</a></li>
+                        <li><a href="services.html">Operations and Support Services</a></li>
                         <li><a href="services.html">Managed Services</a></li>
                     </ul>
                 </div>
@@ -81,7 +84,8 @@
                     <h3>Our Company</h3>
                     <ul>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="expertise.html">Expertise</a></li>
+                        <li><a href="company.html">Company</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
@@ -90,7 +94,7 @@
                     <h3>Registered Office: India</h3>
                     <p>AKR Park-B, 7 Mile Hosur Road, Krishna Reddy Industrial Area, Bommanahalli, Bengaluru, Karnataka 560068, India</p>
                     <p class="footer-email-label">Email us :</p>
-                    <p><a href="mailto:team@myriadbridge.in">team@myriadbridge.in</a></p>
+                    <p><a href="mailto:team@myriadbridge.com">team@myriadbridge.com</a></p>
                     <p>
                         <a href="https://www.linkedin.com/company/myriadbridge"
                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -105,7 +109,7 @@
                 <span>&copy; 2026 MyriadBridge. All rights reserved.</span>
                 <div class="social-links legal-links">
                     <a href="privacy.html">Privacy Policy</a>
-                    <a href="terms.html">Terms &amp; Conditions</a>
+                    <a href="terms.html">Terms of Use</a>
                 </div>
             </div>
         </div>

@@ -289,7 +289,7 @@ img { max-width: 100%; display: block; }
 }
 
 .solution-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .resource-grid-3 {
@@ -1011,5 +1011,709 @@ img { max-width: 100%; display: block; }
         align-items: center;
         gap: 0.35rem;
         margin: 0 0 0 auto;
+    }
+}
+
+/* ==================================================
+   Premium layout refinements
+   ================================================== */
+
+:where(h1, h2, h3, h4, p, li) {
+    text-wrap: pretty;
+}
+
+.container {
+    max-width: 1240px;
+}
+
+.navbar {
+    min-height: 76px;
+}
+
+.nav-wrapper {
+    min-height: 76px;
+}
+
+.nav-menu a {
+    padding: 0.68rem 0.78rem;
+    font-size: 0.94rem;
+}
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 0 5rem;
+    isolation: isolate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    bottom: -300px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 70px rgba(255,255,255,0.035), 0 0 0 140px rgba(255,255,255,0.018);
+    z-index: -1;
+}
+
+.hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    gap: clamp(2rem, 5vw, 5rem);
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin-bottom: 1.15rem;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+}
+
+.hero p {
+    max-width: 680px;
+    font-size: 1.08rem;
+    line-height: 1.72;
+}
+
+.hero-card {
+    border-radius: 20px;
+    padding: 1.55rem 1.65rem;
+}
+
+.hero-card h3 {
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+.hero-card li {
+    line-height: 1.55;
+}
+
+.hero-actions {
+    margin-top: 1.65rem;
+}
+
+.section {
+    padding: 5.25rem 0;
+}
+
+.section-heading {
+    margin-bottom: 2.75rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+.solution-card,
+.feature-card,
+.stat-card,
+.resource-card,
+.about-card,
+.quote-card,
+.contact-card,
+.service-card {
+    border-radius: 18px;
+    box-shadow: 0 14px 38px rgba(12, 32, 57, 0.07);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.solution-card:hover,
+.feature-card:hover,
+.resource-card:hover,
+.about-card:hover,
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(60, 184, 255, 0.38);
+    box-shadow: 0 20px 46px rgba(12, 32, 57, 0.11);
+}
+
+.solution-card {
+    padding: 1.75rem;
+}
+
+.solution-card h3,
+.feature-card h3,
+.service-card h3,
+.about-card h3 {
+    line-height: 1.28;
+}
+
+.solution-card h4,
+.service-card h4 {
+    margin: 1.35rem 0 0.6rem;
+    color: var(--ink);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.solution-card h4 + ul,
+.service-card h4 + ul {
+    margin-top: 0;
+}
+
+.solution-card p,
+.feature-card p,
+.service-card p,
+.about-card p,
+.resource-card p {
+    line-height: 1.72;
+}
+
+.solution-card ul,
+.service-card ul,
+.about-card ul {
+    padding-left: 1.05rem;
+}
+
+.solution-card li,
+.service-card li,
+.about-card li {
+    margin-bottom: 0.48rem;
+    line-height: 1.58;
+}
+
+[id="iam"],
+[id="iga"],
+[id="ciam"],
+[id="am"],
+[id="pam"],
+[id="sso"] {
+    scroll-margin-top: 110px;
+}
+
+.page-home .solution-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-solutions .solution-grid,
+.page-services .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-services .solution-card {
+    min-height: 520px;
+}
+
+.page-solutions .solution-card {
+    min-height: 700px;
+}
+
+.page-expertise .feature-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.page-expertise .feature-card {
+    min-height: 300px;
+    padding: 2rem;
+}
+
+.page-expertise .feature-card .icon,
+.page-company .solution-card .icon,
+.page-about .solution-card .icon {
+    border-radius: 12px;
+}
+
+.page-company .solution-grid,
+.page-about .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-company .solution-card,
+.page-about .solution-card {
+    min-height: 220px;
+}
+
+.page-about .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page-about .about-card {
+    padding: 2rem;
+}
+
+.page-about .about-card h3:not(:first-child) {
+    margin-top: 1.5rem;
+}
+
+.page-about .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stats-grid {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.75rem 1.25rem;
+}
+
+.stat-card p {
+    color: rgba(255,255,255,0.88);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.cta-panel {
+    border-radius: 22px;
+    padding: 2.25rem 2.5rem;
+}
+
+.page-contact .hero-grid {
+    grid-template-columns: 1fr 0.65fr;
+}
+
+.page-contact .about-grid {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 1.5rem;
+}
+
+.page-contact .about-card {
+    padding: 2rem;
+}
+
+.contact-form {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.form-group input,
+.form-group textarea {
+    border-radius: 10px;
+    background: #fbfdff;
+    min-height: 50px;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    border-radius: 999px;
+    min-height: 52px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.page-legal .hero {
+    min-height: 260px;
+    padding: 4.25rem 0 3.75rem;
+}
+
+.page-legal .hero h1 {
+    margin-bottom: 0;
+}
+
+.page-legal .section {
+    background: #f7f9fc;
+}
+
+.page-legal .about-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.page-legal .about-card h3 {
+    margin-top: 2.1rem;
+    padding-top: 1.45rem;
+    border-top: 1px solid var(--border);
+}
+
+.page-legal .about-card h3:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.page-legal .about-card p,
+.page-legal .about-card li {
+    max-width: 760px;
+    line-height: 1.78;
+}
+
+.page-404 .hero {
+    min-height: 520px;
+}
+
+.footer {
+    padding-top: 3.5rem;
+}
+
+.footer-grid-4 {
+    align-items: start;
+}
+
+.footer-grid-4 li {
+    line-height: 1.45;
+}
+
+.footer-bottom {
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 1100px) {
+    .navbar .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .nav-menu a {
+        padding-left: 0.58rem;
+        padding-right: 0.58rem;
+        font-size: 0.88rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.65rem, 5vw, 3.8rem);
+    }
+
+    .page-solutions .solution-card {
+        min-height: 760px;
+    }
+}
+
+@media (max-width: 980px) {
+    .hero,
+    .page-legal .hero {
+        min-height: auto;
+    }
+
+    .hero-grid,
+    .page-contact .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-card {
+        max-width: 680px;
+    }
+
+    .page-home .solution-grid,
+    .page-solutions .solution-grid,
+    .page-services .solution-grid,
+    .page-company .solution-grid,
+    .page-about .solution-grid,
+    .page-about .about-grid,
+    .page-contact .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-solutions .solution-card,
+    .page-services .solution-card {
+        min-height: 0;
+    }
+
+    .page-about .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar,
+    .nav-wrapper {
+        min-height: 68px;
+    }
+
+    .hero {
+        padding: 4.25rem 0 3.75rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.25rem, 11vw, 3.1rem);
+        line-height: 1.08;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .hero-actions .cta-button,
+    .hero-actions .cta-button-secondary {
+        width: 100%;
+    }
+
+    .section {
+        padding: 4rem 0;
+    }
+
+    .section-heading {
+        margin-bottom: 2rem;
+    }
+
+    .page-home .solution-grid,
+    .page-solutions .solution-grid,
+    .page-services .solution-grid,
+    .page-company .solution-grid,
+    .page-about .solution-grid,
+    .page-about .about-grid,
+    .page-about .feature-grid,
+    .page-contact .about-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .solution-card,
+    .feature-card,
+    .about-card {
+        padding: 1.35rem;
+    }
+
+    .page-expertise .feature-card {
+        min-height: 0;
+        padding: 1.5rem;
+    }
+
+    .cta-panel {
+        border-radius: 18px;
+        padding: 1.75rem;
+    }
+
+    .cta-panel .cta-button {
+        width: 100%;
+    }
+
+    .page-contact .about-card {
+        padding: 1.35rem;
+    }
+
+    .footer-logo-line {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ==================================================
+   Consistent component system
+   ================================================== */
+
+.hero {
+    min-height: 390px;
+}
+
+.hero-grid,
+.page-contact .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+}
+
+.solution-grid,
+.page-home .solution-grid,
+.page-solutions .solution-grid,
+.page-services .solution-grid,
+.page-company .solution-grid,
+.page-about .solution-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-grid,
+.page-about .feature-grid,
+.page-expertise .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+}
+
+.about-grid,
+.page-about .about-grid,
+.page-contact .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.solution-card,
+.feature-card,
+.service-card,
+.about-card,
+.resource-card,
+.contact-card {
+    min-height: 0;
+    height: 100%;
+    padding: 1.75rem;
+    border-radius: 18px;
+}
+
+.page-services .solution-card,
+.page-solutions .solution-card,
+.page-company .solution-card,
+.page-about .solution-card,
+.page-about .about-card,
+.page-expertise .feature-card,
+.page-contact .about-card {
+    min-height: 0;
+    padding: 1.75rem;
+}
+
+.solution-card h3,
+.feature-card h3,
+.service-card h3,
+.about-card h3 {
+    min-height: 0;
+}
+
+.solution-card h4,
+.service-card h4 {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+}
+
+.stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card {
+    min-height: 150px;
+}
+
+.cta-panel {
+    width: 100%;
+}
+
+.page-legal .hero {
+    min-height: 290px;
+}
+
+.page-legal .about-card {
+    max-width: 960px;
+}
+
+.page-about .feature-grid {
+    margin-top: 1.25rem;
+}
+
+.privacy-note,
+.home-privacy-note {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+}
+
+.solution-card a,
+.solution-card a:hover {
+    color: var(--primary);
+}
+
+.solution-card a,
+.cta-panel a,
+.submit-btn,
+.hero-actions a {
+    font-weight: 700;
+}
+
+.home-privacy-note a,
+.privacy-note a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.page-thanks .hero {
+    min-height: 520px;
+}
+
+.thanks-container {
+    text-align: center;
+}
+
+.thanks-container h1 {
+    margin: 0 auto 1rem;
+}
+
+.thanks-container p {
+    max-width: 540px;
+    margin: 0 auto 2rem;
+}
+
+.thanks-container .hero-actions {
+    justify-content: center;
+}
+
+@media (max-width: 980px) {
+    .hero-grid,
+    .page-contact .hero-grid,
+    .about-grid,
+    .page-about .about-grid,
+    .page-contact .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .solution-grid,
+    .page-home .solution-grid,
+    .page-solutions .solution-grid,
+    .page-services .solution-grid,
+    .page-company .solution-grid,
+    .page-about .solution-grid,
+    .feature-grid,
+    .page-about .feature-grid,
+    .page-expertise .feature-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .hero {
+        min-height: auto;
+    }
+
+    .solution-grid,
+    .page-home .solution-grid,
+    .page-solutions .solution-grid,
+    .page-services .solution-grid,
+    .page-company .solution-grid,
+    .page-about .solution-grid,
+    .feature-grid,
+    .page-about .feature-grid,
+    .page-expertise .feature-grid,
+    .about-grid,
+    .page-about .about-grid,
+    .page-contact .about-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .solution-card,
+    .feature-card,
+    .service-card,
+    .about-card,
+    .resource-card,
+    .contact-card,
+    .page-services .solution-card,
+    .page-solutions .solution-card,
+    .page-company .solution-card,
+    .page-about .solution-card,
+    .page-about .about-card,
+    .page-expertise .feature-card,
+    .page-contact .about-card {
+        padding: 1.35rem;
     }
 }
