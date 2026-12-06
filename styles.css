@@ -1185,6 +1185,13 @@ img { max-width: 100%; display: block; }
     scroll-margin-top: 110px;
 }
 
+[id="advisory"],
+[id="implementation"],
+[id="operations-support"],
+[id="managed"] {
+    scroll-margin-top: 110px;
+}
+
 .page-home .solution-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1611,12 +1618,6 @@ img { max-width: 100%; display: block; }
     margin-top: 1.25rem;
 }
 
-.privacy-note,
-.home-privacy-note {
-    margin-top: 1.25rem;
-    font-size: 0.82rem;
-}
-
 .solution-card a,
 .solution-card a:hover {
     color: var(--primary);
@@ -1627,13 +1628,6 @@ img { max-width: 100%; display: block; }
 .submit-btn,
 .hero-actions a {
     font-weight: 700;
-}
-
-.home-privacy-note a,
-.privacy-note a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
 }
 
 .page-thanks .hero {

@@ -73,16 +73,17 @@
                 <div>
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="services.html">Advisory Consulting</a></li>
-                        <li><a href="services.html">Implementation Services</a></li>
-                        <li><a href="services.html">Operations and Support Services</a></li>
-                        <li><a href="services.html">Managed Services</a></li>
+                        <li><a href="services.html#advisory">Advisory Consulting</a></li>
+                        <li><a href="services.html#implementation">Implementation Services</a></li>
+                        <li><a href="services.html#operations-support">Operations and Support Services</a></li>
+                        <li><a href="services.html#managed">Managed Services</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3>Our Company</h3>
                     <ul>
+                        <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="expertise.html">Expertise</a></li>
                         <li><a href="company.html">Company</a></li>
