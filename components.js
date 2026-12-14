@@ -97,7 +97,7 @@
                     <p class="footer-email-label">Email us :</p>
                     <p><a href="mailto:team@myriadbridge.com">team@myriadbridge.com</a></p>
                     <p>
-                        <a href="https://www.linkedin.com/company/myriadbridge"
+                        <a href="https://www.linkedin.com/company/myriadbridge-private-limited/"
                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                             <span class="linkedin-symbol" aria-hidden="true">in</span>
                             <span class="visually-hidden">LinkedIn</span>

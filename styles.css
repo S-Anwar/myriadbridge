@@ -1248,7 +1248,22 @@ img { max-width: 100%; display: block; }
 }
 
 .page-about .feature-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page-about .values-heading {
+    margin-top: 3.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-about .solution-grid,
+.page-about .feature-grid {
+    align-items: stretch;
+}
+
+.page-about .solution-card,
+.page-about .feature-card {
+    min-height: 190px;
 }
 
 .stats-grid {
@@ -1424,7 +1439,7 @@ img { max-width: 100%; display: block; }
     }
 
     .page-about .feature-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1546,7 +1561,11 @@ img { max-width: 100%; display: block; }
 }
 
 .feature-grid,
-.page-about .feature-grid,
+.page-about .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+}
+
 .page-expertise .feature-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: none;
