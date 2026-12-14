@@ -1,378 +1,266 @@
 # MyriadBridge Website
 
-A professional, fully responsive static website for **MyriadBridge** — an identity security and IAM consulting company. Built with plain HTML, CSS, and JavaScript; no build tools or server runtime required. Deployable directly to AWS S3 static hosting.
-
----
+A responsive static website for MyriadBridge, an identity security and IAM consulting company. The project is built with HTML, CSS, JavaScript, and Bootstrap and can be deployed directly to AWS S3 with optional CloudFront delivery.
 
 ## Project Structure
 
-```
+```text
 myriad/
-├── index.html                  # Home page
-├── about.html                  # About Us
-├── company.html                # Company overview
-├── solutions.html              # Identity security solutions
-├── expertise.html              # Technical expertise
-├── services.html               # Service offerings
-├── partners.html               # Partners
-├── resources.html              # Resources
-├── contact.html                # Contact form + info
-├── privacy.html                # Privacy Policy
-├── terms.html                  # Terms & Conditions
-├── 404.html                    # Custom error page
-│
-├── styles.css                  # Single global stylesheet (Bootstrap + custom)
-├── components.js               # Shared navbar + footer (single source of truth)
-├── script.js                   # Navigation, contact form, scroll animations
-├── site-data.js                # Inline site metadata (window.siteData)
-├── shared-data.js              # Applies site metadata to DOM elements
-├── site-data.json              # Site metadata fallback (fetched by shared-data.js)
-│
-├── Logo.jpg                    # Company logo
-├── robots.txt                  # Search engine crawl rules
-├── sitemap.xml                 # XML sitemap
-│
-├── deploy-to-s3.sh             # AWS S3 deployment script (bash + AWS CLI)
-├── s3-bucket-policy.json       # S3 bucket public-read policy template
-└── S3-DEPLOYMENT.md            # Detailed S3 deployment guide
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── website-content/
+│   ├── Final-Website Layout_Pages_And_Contents (2).xlsx
+│   ├── Website Content-Company Page.docx
+│   └── Website Layout_Pages_And_Contents.xlsx
+├── index.html
+├── solutions.html
+├── services.html
+├── expertise.html
+├── company.html
+├── about.html
+├── contact.html
+├── privacy.html
+├── terms.html
+├── thanks.html
+├── 404.html
+├── partners.html
+├── resources.html
+├── styles.css
+├── components.js
+├── script.js
+├── site-data.js
+├── site-data.json
+├── shared-data.js
+├── Logo.jpg
+├── robots.txt
+├── sitemap.xml
+├── CNAME
+├── CHANGELOG
+├── COST-ANALYSIS.md
+├── S3-DEPLOYMENT.md
+├── deploy-to-s3.sh
+└── LICENSE
 ```
 
----
-
-## Architecture
-
-### No duplication — shared components in one place
-- **`components.js`** is the single source for navbar and footer HTML. Every page uses two lightweight placeholder divs which `components.js` replaces at runtime:
-  ```html
-  <div id="site-nav"></div>
-  ...page content...
-  <div id="site-footer"></div>
-  ```
-- To update the nav links or footer, edit **`components.js`** only — all pages update automatically.
-
-### Script loading order (bottom of every `<body>`)
-```html
-<script src="bootstrap.bundle.min.js"></script>  <!-- Bootstrap JS (CDN) -->
-<script src="components.js"></script>             <!-- Inject nav + footer -->
-<script src="site-data.js"></script>              <!-- Site metadata -->
-<script src="shared-data.js"></script>            <!-- Apply metadata to DOM -->
-<script src="script.js"></script>                 <!-- Nav active state, form, animations -->
-```
-
-### CSS structure (`styles.css`)
-1. CSS custom properties (`:root`)
-2. Reset and base styles
-3. Navbar (base styles, desktop layout)
-4. Hero, sections, cards, buttons, footer — all in a single file
-5. Global nav/footer overrides (Bootstrap compatibility layer)
-6. Responsive breakpoints: `≤760px`, `≤980px`, `≤991.98px`, `≥992px`
-7. Mobile full-screen nav overlay (`#primaryNav.show / .collapsing`)
-
----
-
-## Pages
+## Website Pages
 
 | Page | File | Purpose |
 |---|---|---|
-| Home | `index.html` | Hero, solution cards, CTA |
-| Company | `company.html` | Company overview |
-| Solutions | `solutions.html` | IGA, CIAM, PAM, AM |
-| Expertise | `expertise.html` | Technical expertise areas |
-| Services | `services.html` | Advisory, Implementation, Managed |
-| Partners | `partners.html` | Partner ecosystem |
-| Resources | `resources.html` | Articles, guides |
-| Contact | `contact.html` | Form + office info |
-| Privacy | `privacy.html` | Privacy Policy |
-| Terms | `terms.html` | Terms & Conditions |
-| 404 | `404.html` | Custom not-found page |
+| Home | `index.html` | Company introduction, identity security benefits, and solution overview |
+| Solutions | `solutions.html` | IAM, IGA, CIAM, AM, PAM, and SSO detail |
+| Services | `services.html` | Advisory, implementation, operations/support, and managed services |
+| Expertise | `expertise.html` | Discover, Design, and Deliver approach |
+| Company | `company.html` | Mission, vision, values, and service differentiation |
+| About Us | `about.html` | Company objective, leadership, mission, vision, values, and team profiles |
+| Contact | `contact.html` | Contact information and Formspree-backed contact form |
+| Privacy Policy | `privacy.html` | Complete website privacy statement |
+| Terms of Use | `terms.html` | Complete website terms |
+| Thank You | `thanks.html` | Post-submission confirmation page |
+| 404 | `404.html` | Custom page-not-found response |
 
----
+`partners.html` and `resources.html` are retained in the project for future content. They are currently excluded from the main navigation and sitemap.
 
-## Local Development
+## Content Sources
 
-No build step needed. Open `index.html` directly in any browser to view the site.
+The current website content is based on:
 
----
+- `website-content/Final-Website Layout_Pages_And_Contents (2).xlsx`
+- `website-content/Website Content-Company Page.docx`
+- `website-content/Website Layout_Pages_And_Contents.xlsx`
 
-## Customisation
+The primary workbook contains the layout and approved copy for the banner, homepage, expertise, solutions, services, company, contact, privacy, and terms sections.
 
-### Update shared site content
-Edit **`site-data.js`** (or `site-data.json` as fallback):
-- `siteName` — company name rendered everywhere via `.site-logo-text`
-- `companyEmail`, `companyAddress`
-- `formspreeEndpoint` — Formspree URL for contact form
+## Architecture
 
-### Update navigation or footer
-Edit **`components.js`** — changes apply to all pages automatically.
+The site has no framework build step and does not require a server-side runtime.
 
-### Update colours
-Edit the CSS custom properties in **`styles.css`**:
-```css
-:root {
-    --primary:        #0f4c81;   /* Navy blue */
-    --secondary:      #ff7a1a;   /* Orange */
-    --accent:         #3cb8ff;   /* Sky blue */
-    --primary-dark:   #0a2f4d;
-    --ink:            #0d1b2a;   /* Body text */
-}
+### Shared components
+
+`components.js` is the single source for the website navigation and footer. Every visible page includes:
+
+```html
+<div id="site-nav"></div>
+<!-- Page content -->
+<div id="site-footer"></div>
 ```
 
-### Replace the logo
-Swap `Logo.jpg` with your image (keep the same filename, or update references in `components.js`).
+The script replaces these placeholders when the page loads.
 
----
+The current primary navigation includes:
 
-## Responsive Behaviour
+- Home
+- Solutions
+- Services
+- Expertise
+- Company
+- About Us
+- Contact
 
-| Breakpoint | Layout |
-|---|---|
-| `≥ 992px` | Full horizontal nav, multi-column grids |
-| `≤ 991px` | Hamburger toggle; full-screen mobile nav overlay |
-| `≤ 980px` | Two-column grids, single-column hero |
-| `≤ 760px` | Single-column layout throughout |
+Partners and Resources are not currently exposed in the navigation or sitemap.
 
----
+### Shared metadata
+
+The shared company information is defined in:
+
+- `site-data.js` for inline browser use
+- `site-data.json` as the JSON fallback
+- `shared-data.js` for applying the metadata to matching elements
+
+Current shared values include:
+
+- Company: MyriadBridge
+- Email: `team@myriadbridge.com`
+- Address: AKR Park-B, 7 Mile Hosur Road, Krishna Reddy Industrial Area, Bommanahalli, Bengaluru, Karnataka 560068, India
+- Formspree endpoint: `https://formspree.io/f/xljrgnon`
+
+### Script loading order
+
+Every page loads scripts in this order:
+
+```html
+<script src="bootstrap.bundle.min.js"></script>
+<script src="components.js"></script>
+<script src="site-data.js"></script>
+<script src="shared-data.js"></script>
+<script src="script.js"></script>
+```
+
+The live Bootstrap JavaScript is loaded from the CDN.
+
+## Styling
+
+All layout and component styles are maintained in `styles.css`.
+
+The stylesheet provides:
+
+- Shared CSS variables for the MyriadBridge color system
+- Responsive navigation and full-screen mobile menu
+- Reusable hero, card, grid, CTA, form, footer, and legal-document patterns
+- Page-specific classes for consistent but context-aware layout:
+  - `page-home`
+  - `page-solutions`
+  - `page-services`
+  - `page-expertise`
+  - `page-company`
+  - `page-about`
+  - `page-contact`
+  - `page-legal`
+  - `page-404`
+- Desktop, tablet, and mobile layouts
+- Reduced-motion support
+
+The primary color variables are defined in `:root`.
 
 ## Contact Form
 
-- Client-side validation (required fields, email format)
-- Submits to **Formspree** endpoint configured in `site-data.json`
-- Shows success/error notification toast
-- No server-side code required
+The form in `contact.html` uses Formspree for submission handling.
 
----
+- Required fields are validated by the browser and JavaScript
+- Email format is validated
+- The Formspree endpoint is synchronized between `contact.html`, `site-data.js`, and `site-data.json`
+- Successful submissions redirect to `thanks.html` through the Formspree `_next` field
 
-## AWS S3 Deployment
+To change the endpoint, update the configured value in:
 
-The site is a fully static build — no Node.js or Python needed at runtime.
+- `contact.html`
+- `site-data.js`
+- `site-data.json`
 
-### Quick deploy
-```bash
-# Set your bucket name and region
-export BUCKET_NAME=your-bucket-name
-export REGION=us-east-1
+## Local Development
 
-chmod +x deploy-to-s3.sh
-./deploy-to-s3.sh
+No build process is required. Serve the project with any static web server:
+
+```powershell
+python -m http.server 8000
 ```
 
-The script:
-1. Syncs all web assets (excludes `.git`, `*.sh`, `*.md`, `package.json`, `CHANGELOG`)
-2. Sets `max-age=300` cache on HTML files
-3. Sets `max-age=3600` with correct MIME types on JS and CSS files
+Then open:
 
-See **`S3-DEPLOYMENT.md`** for full setup including bucket policy, CloudFront, and HTTPS.
+```text
+http://localhost:8000
+```
 
----
+Opening `index.html` directly also works for basic browsing, but a local server is recommended because it correctly validates relative paths and form/metadata behavior.
+
+## Customization
+
+### Update shared company data
+
+Edit `site-data.js` and `site-data.json`, and keep `contact.html` synchronized for form behavior.
+
+### Update navigation or footer
+
+Edit `components.js`. The change will apply to every page that includes the shared placeholders.
+
+### Update page content
+
+Edit the relevant HTML file:
+
+- `index.html` for the homepage
+- `solutions.html` for solution detail
+- `services.html` for service detail
+- `expertise.html` for the three-stage approach
+- `company.html` for company overview
+- `about.html` for leadership and company detail
+- `contact.html` for contact details
+- `privacy.html` and `terms.html` for legal content
+
+### Update colors
+
+Edit the custom properties at the top of `styles.css`.
+
+### Replace the logo
+
+Replace `Logo.jpg` and preserve the existing references in `components.js` and page metadata.
+
+## SEO and Indexing
+
+The project includes:
+
+- `robots.txt`
+- `sitemap.xml`
+- Per-page title and meta description tags
+- Semantic page headings
+- Canonical domain configuration through `CNAME`
+
+The sitemap contains only pages intended for public discovery. Hidden future pages must remain out of the sitemap until they are ready for publication.
+
+## Deployment
+
+### GitHub Actions
+
+Pushes or merges to `main` trigger `.github/workflows/deploy.yml`, subject to the configured AWS repository secrets.
+
+### AWS S3 and CloudFront
+
+See `S3-DEPLOYMENT.md` for:
+
+- Automated deployment
+- Manual S3 setup
+- Static website hosting
+- CloudFront configuration
+- HTTPS setup
+- Cache and MIME configuration
+
+The manual deployment script is `deploy-to-s3.sh`.
+
+## Validation
+
+Before deploying:
+
+1. Verify all HTML pages locally.
+2. Check desktop and mobile navigation.
+3. Confirm every internal link and solution anchor resolves.
+4. Confirm the Formspree endpoint and redirect URL.
+5. Verify Privacy Policy and Terms of Use content.
+6. Confirm hidden Partners and Resources pages are not linked or indexed.
+7. Update `sitemap.xml` when a hidden page is intentionally published.
 
 ## Versioning
 
-Uses [semantic versioning](https://semver.org/) and [conventional commits](https://www.conventionalcommits.org/).
+Releases and notable updates are recorded in `CHANGELOG`.
 
-```bash
-npm run release        # bump version, update CHANGELOG, create git tag
-git push --follow-tags origin main
-```
+## License
 
-Commit types: `feat`, `fix`, `docs`, `style`, `refactor`, `chore`
-
-
-## 📁 Project Structure
-
-```
-MyriadBridge Website/
-├── index.html           # Home page - Landing page with hero section
-├── about.html           # About page - Company story, mission, values, and team
-├── services.html        # Services page - Detailed service offerings
-├── contact.html         # Contact page - Contact form and information
-├── company-details.html # Admin editor for shared site data
-├── privacy.html         # Privacy policy page
-├── terms.html           # Terms of service page
-├── 404.html             # Custom 404 error page
-├── robots.txt           # Search engine rules
-├── sitemap.xml          # Site map for search engines
-├── styles.css           # Main stylesheet - Responsive design
-├── script.js            # JavaScript - Form handling and interactivity
-├── shared-data.js       # Loads shared content from site-data.json
-├── site-data.json       # Shared company metadata and form config
-├── deploy-to-s3.sh      # AWS S3 deployment script
-└── Logo.jpg             # Company logo
-```
-
-## 🎨 Features
-
-### Pages
-- **Home (index.html)** - Landing page with hero section, features showcase, and call-to-action
-- **About (about.html)** - Company story, mission, values, team members, and statistics
-- **Services (services.html)** - Six service offerings with detailed descriptions and process workflow
-- **Contact (contact.html)** - Contact information and functional contact form
-
-### Design Features
-- ✨ Modern, professional design with gradient accents
-- 📱 Fully responsive layout (desktop, tablet, mobile)
-- 🎯 Consistent color scheme and typography
-- 🌐 Smooth scroll behavior and animations
-- ♿ Semantic HTML for accessibility
-- 🚀 Fast loading static pages
-
-### Color Scheme
-- **Primary:** #001f3f (Dark Navy Blue)
-- **Secondary:** #ff6b35 (Orange-Red)
-- **Accent:** #00a8e8 (Sky Blue)
-- **Success:** #06a77d (Green)
-
-### Interactive Features
-- Active navigation highlighting
-- Contact form validation
-- Notification system for form submissions
-- Scroll animations for cards and sections
-- Formspree integration for contact form submissions
-
-## � Versioning and Changelog
-
-This project uses [semantic versioning](https://semver.org/) and [conventional commits](https://conventionalcommits.org/) for versioning and changelog generation.
-
-### Releasing a New Version
-When ready to release a new version to the main branch:
-
-1. Ensure all changes are committed and follow conventional commit format (e.g., `feat: add new feature`, `fix: resolve bug`).
-2. Run the release command:
-   ```bash
-   npm run release
-   ```
-3. Push the changes and tags:
-   ```bash
-   git push --follow-tags origin main
-   ```
-
-This will:
-- Bump the version in `package.json` based on commit types
-- Generate/update the `CHANGELOG` file
-- Create a git tag for the release
-- Commit the changes
-
-### Commit Types
-- `feat`: A new feature
-- `fix`: A bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
-
-## �🚀 Getting Started
-
-### 1. Basic Usage
-Simply open `index.html` in a web browser to view the website.
-
-### 2. Local Development
-- Use any local server to serve the files:
-  ```bash
-  # Using Python 3
-  python -m http.server 8000
-  
-  # Using Python 2
-  python -m SimpleHTTPServer 8000
-  
-  # Using Node.js (http-server)
-  npx http-server
-  ```
-- Open `http://localhost:8000` in your browser
-
-### 3. Customization
-
-#### Update Company Info
-- **Contact Email:** Update `companyEmail` in `site-data.json`
-- **Address:** Update `companyAddress` in `site-data.json`
-- **Social Links:** Update `socialLinks` in `site-data.json`
-- **Formspree Endpoint:** Update `formspreeEndpoint` in `site-data.json`
-
-#### Customize Colors
-Edit the CSS variables at the top of `styles.css`:
-```css
-:root {
-    --primary-color: #001f3f;      /* Change primary color */
-    --secondary-color: #ff6b35;    /* Change accent color */
-    --accent-color: #00a8e8;       /* Change accent color */
-    /* ... more colors ... */
-}
-```
-
-#### Update Logo
-Replace `Logo.jpg` with your company logo and ensure the filename matches in HTML files.
-
-#### Modify Content
-- Home page: Edit hero section text in `index.html`
-- Features: Update feature cards in `index.html`
-- About page: Edit company story, mission, and team info in `about.html`
-- Services: Customize service descriptions in `services.html`
-
-## 📝 Form Handling
-
-The contact form includes:
-- ✅ Form validation
-- ✅ Email format validation
-- ✅ Success/error notifications
-- ✅ Formspree integration for real contact submissions
-
-**Note:** The form uses the Formspree endpoint configured in `site-data.json`.
-In production you can also extend this with a custom backend API or additional spam protection.
-
-### Example Backend Integration (JavaScript)
-```javascript
-// Modify script.js handleContactFormSubmit function to:
-const response = await fetch('/api/contact', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(messageData)
-});
-```
-
-## 📱 Responsive Breakpoints
-
-- **Desktop:** 1200px and above
-- **Tablet:** 769px to 1199px
-- **Mobile:** 481px to 768px
-- **Small Mobile:** Below 480px
-
-## 🎯 SEO Tips
-
-- Page titles are descriptive and include company name
-- Semantic HTML structure
-- Meta viewport for mobile optimization
-- Consider adding:
-  - Meta descriptions
-  - Open Graph tags
-  - Schema.org structured data
-  - Sitemap.xml
-  - robots.txt
-
-## 🔒 Security Notes
-
-- Contact form submissions are stored locally (browser storage)
-- Consider adding CSRF protection if adding backend
-- Validate user inputs on backend as well
-- Use HTTPS in production
-- Sanitize user inputs
-
-## ⚡ Performance Optimization
-
-To further optimize:
-- Compress images (Logo.jpg)
-- Minify CSS and JavaScript
-- Use a CDN for faster delivery
-- Add lazy loading for images
-- Implement caching headers
-
-## 📄 License
-
-This website template is created for MyriadBridge.
-
-## 🤝 Support
-
-For questions or customization needs, consult with your development team or web designer.
-
----
-
-**Last Updated:** May 2026
-**Version:** 1.0
+See `LICENSE` for project license terms.
